@@ -1,0 +1,1886 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Data Engineering Tutorials</title>
+<style>
+body { font-family: Calibri, Arial, sans-serif; font-size: 11pt; line-height: 1.35; }
+h1, h2, h3 { page-break-after: avoid; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #777; padding: 4px 6px; }
+code { font-family: Consolas, 'Courier New', monospace; }
+img { max-width: 100%; height: auto; }
+hr { page-break-after: always; }
+</style>
+</head>
+<body>
+<h1>Data Engineering Tutorials (All Modules)</h1>
+<p>Generated: 2026-04-08</p>
+<hr />
+<h1>Introduction to Data Engineering – Full Notes (Module 1)</h1>
+<p><strong>Estimated duration:</strong> 8 hours  </p>
+<p>This document is the <strong>single entry point</strong> for Module 1. Detailed sections are split into separate files for easier navigation and printing.</p>
+<hr />
+<h2>Table of Contents</h2>
+<ol>
+<li><a href="notes/01_what_is_data_engineering.md">What is Data Engineering?</a>  </li>
+<li><a href="notes/02_data_lifecycle_and_data_types.md">Data Lifecycle and Data Types</a>  </li>
+<li><a href="notes/03_data_sources_and_data_formats.md">Data Sources and Data Formats</a>  </li>
+</ol>
+<hr />
+<h2>Module at a Glance</h2>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Key ideas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>What is Data Engineering?</strong></td>
+<td>Building and operating <strong>data pipelines</strong> and <strong>platforms</strong> so data is <strong>reliable, scalable, and usable</strong> for analytics and ML.</td>
+</tr>
+<tr>
+<td><strong>Data lifecycle &amp; types</strong></td>
+<td>Stages from <strong>capture</strong> to <strong>archive</strong>; <strong>structured / semi-structured / unstructured</strong>; <strong>batch vs streaming</strong>.</td>
+</tr>
+<tr>
+<td><strong>Sources &amp; formats</strong></td>
+<td><strong>DBs, APIs, files, streams</strong>; <strong>CSV, JSON, Parquet, Avro</strong> and when to use each.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Diagrams</h2>
+<p>All figures are <strong>original SVG images</strong> in <a href="images/"><code>images/</code></a>. They render inline in VS Code, GitHub, and most Markdown viewers. File list:</p>
+<table>
+<thead>
+<tr>
+<th>Image</th>
+<th>Topic</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>de_roles_flow.svg</code></td>
+<td>Sources → Data Engineering → consumers</td>
+</tr>
+<tr>
+<td><code>de_medallion_architecture.svg</code></td>
+<td>Ingestion → bronze/silver/gold → consumption</td>
+</tr>
+<tr>
+<td><code>data_lifecycle_linear.svg</code></td>
+<td>Lifecycle stages</td>
+</tr>
+<tr>
+<td><code>medallion_pipeline.svg</code></td>
+<td>Bronze → silver → gold</td>
+</tr>
+<tr>
+<td><code>data_structure_types.svg</code></td>
+<td>Structured / semi / unstructured</td>
+</tr>
+<tr>
+<td><code>batch_vs_streaming.svg</code></td>
+<td>Batch vs streaming</td>
+</tr>
+<tr>
+<td><code>data_sources_categories.svg</code></td>
+<td>Source categories</td>
+</tr>
+<tr>
+<td><code>formats_comparison.svg</code></td>
+<td>Row vs columnar vs schema formats</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Examples (Code)</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="examples/read_sample_formats.py">examples/read_sample_formats.py</a></td>
+<td>Minimal CSV + JSON parsing in Python</td>
+</tr>
+<tr>
+<td><a href="examples/formats_quick_reference.md">examples/formats_quick_reference.md</a></td>
+<td>One-page format comparison</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Suggested 8-Hour Agenda</h2>
+<table>
+<thead>
+<tr>
+<th>Hours</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1–2</td>
+<td>Read §1 + discuss roles (DE vs analyst vs DS); draw your org’s data flow</td>
+</tr>
+<tr>
+<td>3–4</td>
+<td>Read §2 + sketch lifecycle for one real dataset; batch vs stream examples</td>
+</tr>
+<tr>
+<td>5–6</td>
+<td>Read §2 (types &amp; quality) + short quiz on structured vs unstructured</td>
+</tr>
+<tr>
+<td>7–8</td>
+<td>Read §3 + run <code>read_sample_formats.py</code>; discuss Parquet vs CSV for a BI use case</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Extended curriculum</h2>
+<p>After this introduction, continue with:</p>
+<ul>
+<li><a href="../02_data_collection/README.md">Data Collection</a>  </li>
+<li><a href="../03_data_storage/README.md">Data Storage</a>  </li>
+<li><a href="../04_data_processing/README.md">Data Processing</a>  </li>
+<li><a href="../05_data_integration/README.md">Data Integration</a>  </li>
+<li><a href="../06_data_quality_governance/README.md">Data Quality &amp; Governance</a>  </li>
+<li><a href="../07_data_security_privacy/README.md">Data Security &amp; Privacy</a>  </li>
+<li><a href="../08_tools_technologies/README.md">Tools &amp; Technologies</a>  </li>
+</ul>
+<p>See <strong><a href="../TUTORIAL_INDEX.md">TUTORIAL_INDEX.md</a></strong> for the full map.</p>
+<hr />
+<p><em>End of index document — open the linked note files for full explanations, diagrams, and tables.</em></p>
+<hr />
+<h1>What is Data Engineering?</h1>
+<blockquote>
+<p><strong>Learning objectives:</strong> Define data engineering; compare it to related roles; name core responsibilities and typical tools; relate to business value.</p>
+</blockquote>
+<hr />
+<h2>Data Engineering - Introduction</h2>
+<h3>Overview</h3>
+<p>In data engineering, data processing and analysis are carried out with the help of high-performance computing. In computing, the data engineering approach is often called data flow programming. It represents computations as a directed graph, where nodes are operations and edges represent the flow of data. Implementations like incremental computing determine the efficiency of data processing.</p>
+<p>Data engineering involves creating systems and tools to manage the access and flow of information. Here, data is accessible, well-maintained, and ready for analysis. Data engineers build and manage the data infrastructure, making it easier for data analysts and scientists to work with data.</p>
+<p>Data engineering also involves developing, implementing, and maintaining systems that transform raw data into high-quality, reliable information. This information is used for various purposes, such as machine learning and analysis. Data engineering combines aspects of security, data management, DataOps, data architecture, and software engineering. A data engineering system makes the source available for use in analysis or machine learning.</p>
+<h3>Data Storage Choices</h3>
+<p>Data is stored in a wide range of applications, and one key factor in deciding how to store data is its purpose. Data engineers optimize storage by compressing, archiving, and partitioning data.</p>
+<p>Structured data often requires online transaction processing, for which databases are typically used. Relational databases with strong ACID guarantees and SQL queries were once common. NoSQL databases have gained popularity due to their ability to scale horizontally, even though they sacrifice ACID guarantees and reduce the object-relational mismatch.</p>
+<p>When structured data needs analytical processing instead of transaction processing, data warehouses are typically used. They support large-scale data analysis and manage data flow from databases. Data engineers, business analysts, and data scientists access data warehouses using tools like SQL or business intelligence software.</p>
+<h3>Data Engineering Tools</h3>
+<p>A data lake is a centralized repository that allows massive amounts of data, whether structured from relational databases or semi-structured, unstructured, or binary data, to be stored. This can be done through services available in the public cloud like Microsoft, Amazon, or Google.</p>
+<p>If the data is less specified, then it is stored as files. Common options include:
+- Object storage manages data using metadata, sometimes assigning a unique key to every file, such as a Universally Unique Identifier (UUID).
+- Block storage divides data into equally sized chunks, which often correspond to hard drives or solid-state drives.
+- File systems organize data hierarchically using nested folders.</p>
+<p>Big data is popular and captures the interest of many companies. Often, companies use big data tools for small data problems, deploying complex systems for minimal data. This trend is driven by various marketing strategies for big data tools.</p>
+<p>Data scientists usually create production data systems, but they often work inefficiently due to limited support and resources from data engineers. Data scientists should focus their time on analytics, machine learning, and experimentation. When data engineers handle the foundation tasks, they create a solid base that allows data scientists to excel in their roles.</p>
+<h2>1. Definition</h2>
+<p><strong>Data engineering</strong> is the discipline of <strong>designing, building, and operating</strong> systems that:</p>
+<ul>
+<li><strong>Collect</strong> data from many sources  </li>
+<li><strong>Store</strong> it reliably and cost-effectively  </li>
+<li><strong>Transform</strong> it into a <strong>clean, consistent, usable</strong> form  </li>
+<li><strong>Deliver</strong> it to <strong>analysts, data scientists, applications, and ML models</strong> on time  </li>
+</ul>
+<p>In short: data engineers make data <strong>available, trustworthy, and scalable</strong> for the rest of the organization.</p>
+<hr />
+<h2>2. Why Data Engineering Exists</h2>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Without strong data engineering</th>
+<th>With data engineering</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data scattered everywhere</td>
+<td>Manual exports, inconsistent reports</td>
+<td>Central pipelines and governed datasets</td>
+</tr>
+<tr>
+<td>Slow or failed analytics</td>
+<td>Analysts wait or fix bad data</td>
+<td>Reliable tables and SLAs</td>
+</tr>
+<tr>
+<td>ML that never ships</td>
+<td>Scientists stuck on plumbing</td>
+<td>Feature stores, training data ready</td>
+</tr>
+<tr>
+<td>Cost and risk</td>
+<td>Duplicate storage, unclear lineage</td>
+<td>Efficient storage, auditability</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>3. Data Engineering vs Related Roles</h2>
+<p><img alt="Data sources, Data Engineering, and consumers" src="01_Introduction/images/de_roles_flow.svg" /></p>
+<p><em>Figure: Data flows from sources through data engineering to consumers.</em></p>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Primary focus</th>
+<th>Typical outputs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Data engineer</strong></td>
+<td>Reliable <strong>pipelines</strong>, <strong>warehouses/lakes</strong>, <strong>quality</strong>, <strong>ops</strong></td>
+<td>Tables, streams, datasets, infrastructure</td>
+</tr>
+<tr>
+<td><strong>Data analyst</strong></td>
+<td><strong>Questions</strong>, <strong>dashboards</strong>, <strong>reports</strong></td>
+<td>Insights, KPIs, visualizations</td>
+</tr>
+<tr>
+<td><strong>Data scientist</strong></td>
+<td><strong>Models</strong>, <strong>experiments</strong>, <strong>statistics</strong></td>
+<td>Models, analyses</td>
+</tr>
+<tr>
+<td><strong>ML engineer</strong></td>
+<td><strong>Serving</strong>, <strong>MLOps</strong>, <strong>production ML</strong></td>
+<td>Deployed models, monitoring</td>
+</tr>
+<tr>
+<td><strong>Software engineer</strong></td>
+<td><strong>Applications</strong> and <strong>services</strong></td>
+<td>Features, APIs (may produce data as side effect)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Overlap:</strong> Everyone touches data sometimes; data engineers own the <strong>platform and flow</strong> of data end-to-end.</p>
+<hr />
+<h2>4. Core Responsibilities (Typical)</h2>
+<ol>
+<li><strong>Ingestion</strong> – Batch jobs, CDC, streaming connectors, API pulls  </li>
+<li><strong>Storage</strong> – Data lakes, warehouses, lakehouses; partitioning; retention  </li>
+<li><strong>Transformation</strong> – Cleaning, joining, aggregations; dimensional modeling  </li>
+<li><strong>Orchestration</strong> – Scheduling, dependencies, retries, alerting  </li>
+<li><strong>Quality</strong> – Validation rules, monitoring, anomaly detection  </li>
+<li><strong>Metadata &amp; lineage</strong> – Catalogs, documentation, impact analysis  </li>
+<li><strong>Security &amp; governance</strong> – Access control, PII handling, compliance  </li>
+<li><strong>Performance &amp; cost</strong> – Query tuning, right-sized clusters, storage tiers  </li>
+</ol>
+<hr />
+<h2>5. Typical Architecture (Conceptual)</h2>
+<p><img alt="Ingestion layers through bronze, silver, gold to BI, DS, ML, and apps" src="01_Introduction/images/de_medallion_architecture.svg" /></p>
+<p><em>Figure: Ingestion → storage layers (bronze / silver / gold) → consumption.</em></p>
+<p>Many teams use <strong>medallion</strong> or <strong>bronze/silver/gold</strong> naming: raw → cleaned → business-ready.</p>
+<hr />
+<h2>6. Skills Landscape (Introduction Level)</h2>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Programming</strong></td>
+<td>Python, SQL, sometimes Scala/Java</td>
+</tr>
+<tr>
+<td><strong>SQL</strong></td>
+<td>Queries, window functions, modeling</td>
+</tr>
+<tr>
+<td><strong>Data stores</strong></td>
+<td>Relational DBs, warehouses (e.g. Snowflake, BigQuery), lakes (S3 + Parquet)</td>
+</tr>
+<tr>
+<td><strong>Orchestration</strong></td>
+<td>Airflow, Dagster, cloud schedulers</td>
+</tr>
+<tr>
+<td><strong>Streaming</strong></td>
+<td>Kafka, Flink, Spark Streaming (awareness)</td>
+</tr>
+<tr>
+<td><strong>Formats</strong></td>
+<td>CSV, JSON, Parquet, Avro</td>
+</tr>
+<tr>
+<td><strong>Cloud</strong></td>
+<td>AWS/GCP/Azure basics (storage, compute, IAM)</td>
+</tr>
+<tr>
+<td><strong>Soft skills</strong></td>
+<td>Working with stakeholders, documenting, on-call mindset</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>7. Summary</h2>
+<ul>
+<li><strong>Data engineering</strong> = <strong>reliable movement and refinement of data</strong> at scale.  </li>
+<li>It <strong>enables</strong> analytics and ML by fixing <strong>plumbing, quality, and scale</strong> first.  </li>
+<li>It is <strong>distinct</strong> from analytics and DS but <strong>collaborates</strong> closely with them.</li>
+</ul>
+<hr />
+<h2>Further Reading (Optional)</h2>
+<ul>
+<li><em>Fundamentals of Data Engineering</em> (Joe Reis &amp; Matt Housley) – architecture and practice  </li>
+<li>Cloud provider <strong>data engineering</strong> learning paths (AWS, GCP, Azure)</li>
+</ul>
+<hr />
+<h1>Data Lifecycle and Data Types</h1>
+<blockquote>
+<p><strong>Learning objectives:</strong> Describe stages of the data lifecycle; classify data by structure and velocity; relate types to storage and processing choices.</p>
+</blockquote>
+<hr />
+<h2>1. What is the Data Lifecycle?</h2>
+<p>The <strong>data lifecycle</strong> is the journey data takes from creation to archival or deletion. Data engineering implements <strong>systems for each stage</strong>.</p>
+<h3>1.1 High-level lifecycle</h3>
+<p><img alt="Data lifecycle stages from generate to delete" src="01_Introduction/images/data_lifecycle_linear.svg" /></p>
+<p><em>Figure: Typical stages from generation through archive and deletion.</em></p>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Meaning</th>
+<th>Engineering concern</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Generate</strong></td>
+<td>Data created by apps, sensors, users</td>
+<td>Schemas, event design</td>
+</tr>
+<tr>
+<td><strong>Collect / Ingest</strong></td>
+<td>Move data into the platform</td>
+<td>Connectors, frequency, errors</td>
+</tr>
+<tr>
+<td><strong>Store</strong></td>
+<td>Persist in lake/warehouse/DB</td>
+<td>Format, partitioning, cost</td>
+</tr>
+<tr>
+<td><strong>Process / Transform</strong></td>
+<td>Clean, join, aggregate</td>
+<td>Pipelines, idempotency, SLAs</td>
+</tr>
+<tr>
+<td><strong>Use</strong></td>
+<td>BI, ML, operational use</td>
+<td>Access, performance, freshness</td>
+</tr>
+<tr>
+<td><strong>Archive / Delete</strong></td>
+<td>Retention, compliance</td>
+<td>Lifecycle policies, legal holds</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>2. Another View: Pipeline Stages (Medallion)</h2>
+<p>Common in lake/warehouse projects:</p>
+<p><img alt="Bronze to silver to gold pipeline" src="01_Introduction/images/medallion_pipeline.svg" /></p>
+<p><em>Figure: Medallion stages — raw → cleaned → curated.</em></p>
+<ul>
+<li><strong>Bronze:</strong> As close to source as possible (append-only, audit trail).  </li>
+<li><strong>Silver:</strong> Conformed, deduplicated, typed, joined across sources.  </li>
+<li><strong>Gold:</strong> Business aggregates, metrics, star schemas for BI/ML.</li>
+</ul>
+<hr />
+<h2>3. Data Types by Structure</h2>
+<h3>3.1 Structured data</h3>
+<ul>
+<li><strong>Definition:</strong> Fixed schema, rows and columns (tables).  </li>
+<li><strong>Examples:</strong> Relational tables, most CSVs with stable headers.  </li>
+<li><strong>Pros:</strong> Easy to query with SQL; mature tooling.  </li>
+<li><strong>Cons:</strong> Schema changes need migration or evolution strategy.</li>
+</ul>
+<h3>3.2 Semi-structured data</h3>
+<ul>
+<li><strong>Definition:</strong> Self-describing or flexible schema (nested, optional fields).  </li>
+<li><strong>Examples:</strong> JSON, XML, many NoSQL documents.  </li>
+<li><strong>Pros:</strong> Flexible for evolving APIs and events.  </li>
+<li><strong>Cons:</strong> Harder to query without flattening or semi-structured SQL extensions.</li>
+</ul>
+<h3>3.3 Unstructured data</h3>
+<ul>
+<li><strong>Definition:</strong> No inherent tabular schema.  </li>
+<li><strong>Examples:</strong> Text, images, audio, video, PDFs, free-form logs.  </li>
+<li><strong>Pros:</strong> Captures rich real-world information.  </li>
+<li><strong>Cons:</strong> Needs NLP, OCR, or metadata extraction for analytics.</li>
+</ul>
+<p><img alt="Structured, semi-structured, and unstructured data" src="01_Introduction/images/data_structure_types.svg" /></p>
+<p><em>Figure: Three common structural categories.</em></p>
+<hr />
+<h2>4. Data Types by Velocity (How Fast It Arrives)</h2>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Description</th>
+<th>Examples</th>
+<th>Typical processing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Batch</strong></td>
+<td>Data arrives in <strong>chunks</strong> on a schedule</td>
+<td>Daily exports, hourly snapshots</td>
+<td>Scheduled ETL, Spark batch</td>
+</tr>
+<tr>
+<td><strong>Streaming / Near real-time</strong></td>
+<td><strong>Continuous</strong> events</td>
+<td>Clickstream, IoT, logs</td>
+<td>Kafka + Flink, micro-batches</td>
+</tr>
+<tr>
+<td><strong>Real-time (strict)</strong></td>
+<td><strong>Low latency</strong> required</td>
+<td>Fraud detection, live dashboards</td>
+<td>Stream processing, specialized stores</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Lambda / Kappa</strong> architectures are patterns for combining batch and stream (introductory awareness is enough here).</p>
+<hr />
+<h2>5. Logical Data Types (In Databases and Files)</h2>
+<p>When we say “data type” in engineering, we often mean <strong>column types</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Family</th>
+<th>Examples</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Numeric</strong></td>
+<td>INTEGER, BIGINT, FLOAT, DECIMAL</td>
+<td>Precision matters for money (use DECIMAL).</td>
+</tr>
+<tr>
+<td><strong>String / text</strong></td>
+<td>VARCHAR, STRING</td>
+<td>Length limits, encoding (UTF-8).</td>
+</tr>
+<tr>
+<td><strong>Boolean</strong></td>
+<td>TRUE/FALSE</td>
+<td>Watch for NULL vs false.</td>
+</tr>
+<tr>
+<td><strong>Datetime</strong></td>
+<td>TIMESTAMP, DATE, TIME</td>
+<td>Time zones are critical (store UTC + TZ).</td>
+</tr>
+<tr>
+<td><strong>Binary</strong></td>
+<td>BYTES, BLOB</td>
+<td>Images, serialized objects.</td>
+</tr>
+<tr>
+<td><strong>Complex</strong></td>
+<td>ARRAY, MAP, STRUCT</td>
+<td>Common in big data engines (Spark, BigQuery).</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>6. Data Quality Dimensions (Brief)</h2>
+<p>Lifecycle and <strong>types</strong> connect to <strong>quality</strong>:</p>
+<ul>
+<li><strong>Completeness</strong> – Missing values?  </li>
+<li><strong>Accuracy</strong> – Matches reality?  </li>
+<li><strong>Consistency</strong> – Same meaning across systems?  </li>
+<li><strong>Timeliness</strong> – Fresh enough for the use case?  </li>
+<li><strong>Uniqueness</strong> – Duplicates controlled?  </li>
+<li><strong>Validity</strong> – Conforms to rules and types?  </li>
+</ul>
+<p>Data engineers often implement <strong>checks</strong> at Silver/Gold stages.</p>
+<hr />
+<h2>7. Summary</h2>
+<ul>
+<li><strong>Lifecycle:</strong> generate → ingest → store → transform → use → archive/delete.  </li>
+<li><strong>By structure:</strong> structured vs semi-structured vs unstructured.  </li>
+<li><strong>By velocity:</strong> batch vs streaming vs real-time.  </li>
+<li><strong>Logical types</strong> and <strong>quality dimensions</strong> guide how you store and validate data.</li>
+</ul>
+<hr />
+<h2>Diagram: Batch vs Streaming (Conceptual)</h2>
+<p><img alt="Batch processing vs streaming pipelines" src="01_Introduction/images/batch_vs_streaming.svg" /></p>
+<p><em>Figure: Batch (scheduled jobs) vs streaming (continuous events).</em></p>
+<hr />
+<h1>Data Sources and Data Formats</h1>
+<blockquote>
+<p><strong>Learning objectives:</strong> List common data sources and how pipelines connect to them; compare file and serialization formats; choose formats for analytics vs interchange.</p>
+</blockquote>
+<hr />
+<h2>1. Data Sources (Where Data Comes From)</h2>
+<h3>1.1 Categories</h3>
+<p><img alt="Categories of data sources" src="01_Introduction/images/data_sources_categories.svg" /></p>
+<p><em>Figure: Common source groups — databases, applications, files &amp; streams, external.</em></p>
+<hr />
+<h2>2. Common Source Types (Detail)</h2>
+<table>
+<thead>
+<tr>
+<th>Source type</th>
+<th>Examples</th>
+<th>Typical access</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Relational OLTP</strong></td>
+<td>PostgreSQL, MySQL, SQL Server</td>
+<td>JDBC, replication, CDC</td>
+</tr>
+<tr>
+<td><strong>Data warehouse</strong></td>
+<td>Snowflake, BigQuery, Redshift</td>
+<td>SQL, ELT tools, native connectors</td>
+</tr>
+<tr>
+<td><strong>NoSQL</strong></td>
+<td>MongoDB, Cassandra, DynamoDB</td>
+<td>APIs, CDC, batch export</td>
+</tr>
+<tr>
+<td><strong>Object storage</strong></td>
+<td>S3, ADLS, GCS</td>
+<td>Files (CSV, Parquet, JSON lines)</td>
+</tr>
+<tr>
+<td><strong>SaaS</strong></td>
+<td>Salesforce, HubSpot</td>
+<td>REST APIs, managed connectors</td>
+</tr>
+<tr>
+<td><strong>Logs &amp; telemetry</strong></td>
+<td>App logs, clickstream</td>
+<td>Agents → Kafka / object storage</td>
+</tr>
+<tr>
+<td><strong>IoT</strong></td>
+<td>Sensors</td>
+<td>MQTT → gateway → stream or batch</td>
+</tr>
+</tbody>
+</table>
+<p><strong>CDC (Change Data Capture):</strong> Captures <strong>inserts/updates/deletes</strong> from databases into the lake/warehouse with low latency—common in modern data engineering.</p>
+<hr />
+<h2>3. Data Formats (How Data is Serialized)</h2>
+<p>Formats affect <strong>size</strong>, <strong>speed</strong>, <strong>schema evolution</strong>, and <strong>tool compatibility</strong>.</p>
+<h3>3.1 Text / row-oriented</h3>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Pros</th>
+<th>Cons</th>
+<th>Typical use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CSV</strong></td>
+<td>Human-readable, universal</td>
+<td>No standard types; quoting issues; poor compression</td>
+<td>Simple exports, spreadsheets</td>
+</tr>
+<tr>
+<td><strong>JSON</strong></td>
+<td>Flexible, web-native</td>
+<td>Verbose; nested data can be heavy</td>
+<td>APIs, configs, semi-structured events</td>
+</tr>
+<tr>
+<td><strong>JSON Lines (JSONL)</strong></td>
+<td>One JSON object per line</td>
+<td>Easier to stream than one big array</td>
+<td>Logs, NDJSON ingestion</td>
+</tr>
+</tbody>
+</table>
+<h3>3.2 Columnar (analytics-optimized)</h3>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Pros</th>
+<th>Cons</th>
+<th>Typical use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Parquet</strong></td>
+<td>Columnar, compressed, schema embedded</td>
+<td>Not human-readable in raw form</td>
+<td><strong>Data lakes, warehouses, Spark</strong></td>
+</tr>
+<tr>
+<td><strong>ORC</strong></td>
+<td>Columnar, good for Hive</td>
+<td>Less universal outside Hadoop ecosystem</td>
+<td>Hive, some on-prem lakes</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Rule of thumb:</strong> For <strong>large analytical</strong> tables, <strong>Parquet</strong> (or native warehouse format) is preferred over CSV.</p>
+<h3>3.3 Row-based binary with schema</h3>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Pros</th>
+<th>Cons</th>
+<th>Typical use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Avro</strong></td>
+<td>Compact, <strong>schema evolution</strong>, good for Kafka</td>
+<td>Binary</td>
+<td>Streaming pipelines, registry-based contracts</td>
+</tr>
+<tr>
+<td><strong>Protocol Buffers</strong></td>
+<td>Compact, cross-language</td>
+<td>Needs codegen</td>
+<td>gRPC, internal services</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>4. Comparing Formats (Conceptual)</h2>
+<p><img alt="Row-oriented, columnar, and schema-evolution format groups" src="01_Introduction/images/formats_comparison.svg" /></p>
+<p><em>Figure: Typical groupings — row-oriented (CSV, JSON), columnar (Parquet, ORC), schema evolution (Avro, Protobuf).</em></p>
+<ul>
+<li><strong>Row-oriented:</strong> Good for <strong>single-row</strong> reads/writes (OLTP, APIs).  </li>
+<li><strong>Columnar:</strong> Good for <strong>aggregations and scans</strong> (analytics).  </li>
+<li><strong>Avro:</strong> Good for <strong>streaming</strong> with <strong>schema registry</strong>.</li>
+</ul>
+<hr />
+<h2>5. Choosing a Format (Decision Hints)</h2>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Suggested direction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exchange with humans / Excel</td>
+<td>CSV (with care), or Parquet + BI tool</td>
+</tr>
+<tr>
+<td>REST API payload</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td>Data lake “bronze” from apps</td>
+<td>JSON/JSONL or Avro in Kafka</td>
+</tr>
+<tr>
+<td>Data lake “silver/gold” for SQL/Spark</td>
+<td><strong>Parquet</strong></td>
+</tr>
+<tr>
+<td>Kafka topics with evolving schema</td>
+<td><strong>Avro</strong> + Schema Registry (common pattern)</td>
+</tr>
+<tr>
+<td>Long-term archival, compliance</td>
+<td>Org-specific; often compressed Parquet + encryption</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>6. Compression (Often Paired with Formats)</h2>
+<table>
+<thead>
+<tr>
+<th>Codec</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Snappy, LZ4</strong></td>
+<td>Fast compress/decompress; common default with Parquet</td>
+</tr>
+<tr>
+<td><strong>Gzip</strong></td>
+<td>Higher compression; slower—common for CSV/JSON in object storage</td>
+</tr>
+<tr>
+<td><strong>Zstandard (zstd)</strong></td>
+<td>Good balance; increasingly popular</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>7. Example: Same Record, Different Packaging (Illustrative)</h2>
+<p><strong>CSV (header + row):</strong></p>
+<pre><code class="language-text">id,name,price
+1,Apple,1.50
+</code></pre>
+<p><strong>JSON:</strong></p>
+<pre><code class="language-json">{&quot;id&quot;: 1, &quot;name&quot;: &quot;Apple&quot;, &quot;price&quot;: 1.5}
+</code></pre>
+<p><strong>Parquet:</strong> Binary columnar file—not meant to be read as text; schema is stored inside the file.</p>
+<hr />
+<h2>8. Summary</h2>
+<ul>
+<li><strong>Sources</strong> span databases, SaaS, files, streams, and partners—access patterns include batch, API, and CDC.  </li>
+<li><strong>Formats</strong> trade off readability, size, analytics performance, and streaming fit.  </li>
+<li><strong>Parquet</strong> is the default choice for <strong>analytics</strong> on lakes; <strong>JSON</strong> for <strong>APIs</strong>; <strong>Avro</strong> often for <strong>Kafka</strong> with schemas.</li>
+</ul>
+<hr />
+<h2>Hands-on (See <code>examples/</code>)</h2>
+<ul>
+<li><code>read_sample_formats.py</code> – Reading CSV and JSON in Python (conceptual).  </li>
+<li><code>formats_comparison.md</code> – Quick reference table (optional).</li>
+</ul>
+<hr />
+<h1>Data Engineering – Data Collection</h1>
+<blockquote>
+<p><strong>Goal:</strong> Understand how data is captured and moved into the data platform—batch vs streaming, push vs pull, and common patterns.</p>
+</blockquote>
+<hr />
+<h2>Data Engineering - Data Collection</h2>
+<h3>Overview</h3>
+<p>Data collection involves gathering and analyzing information from various sources to solve research problems, answer questions, and predict trends. This process is challenging for research, analysis, and decision making in social science, business, and healthcare. Data collection involves identifying data types, their sources, and the methods used to gather information. Many external systems such as Facebook, Google, Shopify, and HubSpot generate crucial customer data in addition to the extensive data produced by internal applications.</p>
+<p>High-quality data is required for accurate decision making and analysis. For data engineers, collecting data is the primary step, followed by setting up the data.</p>
+<p>Data collection is a process that evolves with technology, providing more data in various forms than before. It supports decision making through methods such as telephone surveys, in-person interviews, and mail-in comments. Data collection involves gathering accurate data for research, decision making, and analysis across various sectors.</p>
+<h3>Primary Data Collection</h3>
+<p>Primary data collection involves gathering original data directly from the source or through direct interaction with respondents. This method provides information specific to research objectives.</p>
+<ul>
+<li>Structured surveys collect data from groups or individuals through telephone calls, mail, face-to-face interviews, or online platforms.</li>
+<li>Interviews involve direct interaction between the researcher and the respondent via video conferencing, in person, or over the phone.</li>
+<li>Observations record behaviors, actions, or events in their natural environment and are effective for studying human interactions and behavior.</li>
+</ul>
+<h3>Secondary Data Collection</h3>
+<p>Secondary data collection involves using data from established sources. These sources include online databases, government and public data, and research studies.</p>
+<ul>
+<li>Online databases provide access to economic data, social surveys, and research articles.</li>
+<li>Public data includes information shared by individuals, organizations, or communities on public platforms, social media, and websites.</li>
+<li>Published data includes academic journals, books, government reports, newspapers, and other materials that provide relevant data for research.</li>
+</ul>
+<h3>Techniques for Data Extraction</h3>
+<p>The following techniques are categorized into different interview types:</p>
+<ul>
+<li>Sentence completion uses incomplete sentences to gain more insight into respondents ideas by observing how they complete them.</li>
+<li>Mobile surveys use smartphones to conduct surveys via SMS or mobile apps.</li>
+<li>Observation is a simple and effective method where researchers directly observe behavior with minimal intrusion, best suited for small-scale situations.</li>
+</ul>
+<h3>Importance of Data Collection</h3>
+<p>Accurate data collection determines research integrity, whether the study involves quantitative data or not. Using appropriate and updated data gathering tools helps minimize errors.</p>
+<p>Ineffective data collection can lead to:
+- Decisions that compromise public policy.
+- Incomplete conclusions that waste resources.
+- Harm to human or animal participants.
+- Misleading other researchers into unproductive research paths.
+- Studies that fail validation and replication.</p>
+<h2>1. What Is Data Collection?</h2>
+<p><strong>Data collection</strong> (ingestion) is the process of <strong>bringing data from source systems</strong> into a controlled environment (data lake, warehouse, or message bus) where it can be stored, processed, and consumed.</p>
+<p>It answers:</p>
+<ul>
+<li><strong>What</strong> is collected? (events, tables, files, API responses)  </li>
+<li><strong>When</strong>? (real-time, near real-time, hourly, daily)  </li>
+<li><strong>How</strong>? (APIs, database replication, file drops, agents, CDC)  </li>
+</ul>
+<hr />
+<h2>2. Ingestion Modes</h2>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Description</th>
+<th>Typical use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Batch</strong></td>
+<td>Data moved in <strong>scheduled chunks</strong> (files, table snapshots)</td>
+<td>Daily sales export, nightly warehouse load</td>
+</tr>
+<tr>
+<td><strong>Micro-batch</strong></td>
+<td>Small batches every few minutes</td>
+<td>Near–real-time dashboards</td>
+</tr>
+<tr>
+<td><strong>Streaming</strong></td>
+<td><strong>Continuous</strong> flow of events</td>
+<td>Clickstream, IoT, logs</td>
+</tr>
+<tr>
+<td><strong>Change Data Capture (CDC)</strong></td>
+<td>Captures <strong>inserts/updates/deletes</strong> from databases</td>
+<td>Keep lake/warehouse in sync with OLTP</td>
+</tr>
+<tr>
+<td><strong>Full extract</strong></td>
+<td>Complete copy of a dataset each run</td>
+<td>Small dimensions, simple sources</td>
+</tr>
+<tr>
+<td><strong>Incremental</strong></td>
+<td>Only <strong>new or changed</strong> rows since last run</td>
+<td>Large fact tables</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>3. Collection Patterns</h2>
+<h3>3.1 Pull-based (batch)</h3>
+<p>A job <strong>pulls</strong> data on a schedule:</p>
+<ul>
+<li>JDBC/ODBC to a database  </li>
+<li>REST API pagination  </li>
+<li>SFTP / cloud storage listing + download  </li>
+</ul>
+<p><strong>Pros:</strong> Simple to reason about; fits cron/Airflow.<br />
+<strong>Cons:</strong> Latency bounded by schedule; load on source during extract.</p>
+<h3>3.2 Push-based (streaming)</h3>
+<p>Sources <strong>push</strong> events to a broker (Kafka, PUB/SUB, Kinesis):</p>
+<ul>
+<li>Producers send records to topics  </li>
+<li>Consumers (Flink, Spark Streaming) process downstream  </li>
+</ul>
+<p><strong>Pros:</strong> Low latency; scalable.<br />
+<strong>Cons:</strong> Requires operational maturity (topics, schemas, monitoring).</p>
+<h3>3.3 Hybrid</h3>
+<ul>
+<li><strong>Lambda:</strong> Batch + stream paths for same data (often simplified over time).  </li>
+<li><strong>Kappa:</strong> Stream-first; batch reprocessing from stream replay.  </li>
+</ul>
+<hr />
+<h2>4. Sources and Connectors (Recap)</h2>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Collection approach</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OLTP databases</td>
+<td>JDBC, bulk export, <strong>CDC</strong> (Debezium, native logs)</td>
+</tr>
+<tr>
+<td>SaaS (Salesforce, etc.)</td>
+<td>REST APIs, vendor connectors, Fivetran/Airbyte-style tools</td>
+</tr>
+<tr>
+<td>Object storage</td>
+<td>File arrival triggers, scheduled scans</td>
+</tr>
+<tr>
+<td>Mobile / web apps</td>
+<td>SDKs → events → Kafka or HTTP</td>
+</tr>
+<tr>
+<td>IoT</td>
+<td>MQTT → gateway → stream or batch</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>5. Design Considerations</h2>
+<ol>
+<li><strong>Idempotency</strong> – Re-running a job should not duplicate corrupt data (keys, dedupe).  </li>
+<li><strong>Schema evolution</strong> – New columns, nullable fields; Avro/JSON schema strategies.  </li>
+<li><strong>Volume &amp; rate</strong> – Backpressure, partitioning, parallelism.  </li>
+<li><strong>Failures</strong> – Retries, dead-letter queues, alerting.  </li>
+<li><strong>Ordering</strong> – Event time vs processing time; watermarks in streams.  </li>
+<li><strong>Legal / compliance</strong> – Consent, regional restrictions before collection.  </li>
+</ol>
+<hr />
+<h2>6. Example: Conceptual Batch Pipeline</h2>
+<pre><code>[Source DB] -- JDBC extract --&gt; [Staging files / object storage] -- load --&gt; [Bronze tables]
+</code></pre>
+<hr />
+<h2>7. Example: Conceptual Streaming Pipeline</h2>
+<pre><code>[App] -- produce --&gt; [Kafka topic] -- consume --&gt; [Stream processor] --&gt; [Serving tables / lake]
+</code></pre>
+<hr />
+<h2>8. Summary</h2>
+<ul>
+<li><strong>Collection</strong> = getting data <strong>into</strong> the platform reliably.  </li>
+<li>Choose <strong>batch</strong>, <strong>stream</strong>, or <strong>CDC</strong> based on latency and source capabilities.  </li>
+<li>Plan for <strong>scale, failures, schema change, and compliance</strong> from day one.</li>
+</ul>
+<hr />
+<h2>Next module</h2>
+<p>→ <a href="../03_data_storage/README.md">Data Storage</a></p>
+<hr />
+<h1>Data Engineering – Data Storage</h1>
+<blockquote>
+<p><strong>Goal:</strong> Understand how and where data is persisted—databases, data lakes, warehouses, formats, and layout for performance and cost.</p>
+</blockquote>
+<hr />
+<h2>Data Engineering - Data Storage</h2>
+<h3>Overview</h3>
+<p>There are two types of digital information: input and output data. Users provide the input data, while computers generate the output data. The CPU requires user input to perform computations and produce outputs.</p>
+<p>Users once had to manually enter data into computers, which was time-consuming and inefficient. To address this, random access memory (RAM) was used as a short-term solution. RAM has limited storage capacity and retention. Read-only memory (ROM), which can only be read, is used to control the computer's basic functions.</p>
+<p>Despite advancements in computer memory with the development of dynamic RAM (DRAM) and synchronous DRAM (SDRAM), these technologies are still limited by cost, space, and memory retention. When a computer is powered off, RAM loses its data.</p>
+<p>With data storage, users can save data on a device, ensuring it is retained even if the computer powers down. Instead of manually entering data, users can instruct the computer to retrieve information from storage devices. Computers can read data from various sources and save it to the same or different storage locations. Additionally, users can share data with others.</p>
+<h3>Relational Databases</h3>
+<p>A relational database is a collection of information that organizes data into predefined relationships. Data is stored in one or more tables with rows and columns, making it easy to understand how different data structures relate to each other. Relationships are logical connections between tables, established based on their interactions.</p>
+<p>Here's a simple example of two tables a small business might use to process orders for its products. The first table is a customer's information table, where each record includes the customer's name, billing information, address, phone number, and other contact details. Each piece of information is in its own column and the database assigns a unique ID to each row. In the second table, the customer order table, each record includes the ID of the customer who placed the order, the product ordered, the quantity, the selected size and color, and so on, but not the customer's name or contact information.</p>
+<p>The relational model separates logical data structures from physical storage structures. This allows database administrators to manage physical storage without affecting data access.</p>
+<p>Separation also applies to database operations. Logical operations specify the content, while physical operations determine how to access and retrieve the data.</p>
+<p>To maintain data accuracy and accessibility, relational databases follow integrity rules. For instance, one rule might prevent duplicate rows in a table to avoid inconsistent data.</p>
+<h3>NoSQL Databases</h3>
+<p>NoSQL databases are designed to handle large volumes of unstructured and semi-structured data. Unlike traditional relational databases with predefined schemas, NoSQL databases use flexible data models that can adapt to changes and scale horizontally to manage increasing data volumes. This is classified into four main categories:</p>
+<ul>
+<li>Key-value stores</li>
+<li>Column-family stores</li>
+<li>Graph databases</li>
+<li>Document databases</li>
+</ul>
+<p>NoSQL databases are often used in applications that handle high volumes of data such as social media, gaming, and e-commerce, where real-time processing and analysis are difficult. They are also used in other applications such as content management systems and document management.</p>
+<h2>1. What Is Data Storage in Data Engineering?</h2>
+<p><strong>Data storage</strong> is the layer where ingested data <strong>lives</strong> until it is processed, queried, or archived. Engineers choose <strong>systems</strong> and <strong>formats</strong> based on access patterns, query types, cost, and governance.</p>
+<hr />
+<h2>2. Major Storage Categories</h2>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Examples</th>
+<th>Typical use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>OLTP databases</strong></td>
+<td>PostgreSQL, MySQL</td>
+<td>Applications, operational systems</td>
+</tr>
+<tr>
+<td><strong>Data warehouses</strong></td>
+<td>Snowflake, BigQuery, Redshift, Databricks SQL</td>
+<td>Analytics, BI, structured reporting</td>
+</tr>
+<tr>
+<td><strong>Data lakes</strong></td>
+<td>S3 + Parquet, ADLS, GCS</td>
+<td>Raw and curated data at scale, ML</td>
+</tr>
+<tr>
+<td><strong>Lakehouse</strong></td>
+<td>Delta Lake, Iceberg, Hudi</td>
+<td>ACID tables on lake storage</td>
+</tr>
+<tr>
+<td><strong>NoSQL</strong></td>
+<td>MongoDB, Cassandra, DynamoDB</td>
+<td>Flexible schema, high throughput</td>
+</tr>
+<tr>
+<td><strong>Object storage</strong></td>
+<td>S3, Azure Blob, GCS</td>
+<td>Files, backups, lake backbone</td>
+</tr>
+<tr>
+<td><strong>Search / analytics</strong></td>
+<td>Elasticsearch, OpenSearch</td>
+<td>Search, log analytics</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>3. Warehouse vs Lake (Conceptual)</h2>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Data warehouse</th>
+<th>Data lake</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Schema</strong></td>
+<td>Structured / modeled</td>
+<td>Often schema-on-read for raw</td>
+</tr>
+<tr>
+<td><strong>Workload</strong></td>
+<td>SQL analytics, BI</td>
+<td>Diverse: SQL, Spark, ML</td>
+</tr>
+<tr>
+<td><strong>Governance</strong></td>
+<td>Strong (usually)</td>
+<td>Must be designed in</td>
+</tr>
+<tr>
+<td><strong>Cost model</strong></td>
+<td>Compute + storage</td>
+<td>Cheap storage; pay for processing</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>4. File Formats (Analytics)</h2>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Parquet</strong></td>
+<td>Columnar, compressed—default for <strong>lake analytics</strong></td>
+</tr>
+<tr>
+<td><strong>ORC</strong></td>
+<td>Columnar, common in Hive ecosystems</td>
+</tr>
+<tr>
+<td><strong>CSV</strong></td>
+<td>Human-readable; poor for large analytics</td>
+</tr>
+<tr>
+<td><strong>JSON / JSONL</strong></td>
+<td>Flexible; verbose</td>
+</tr>
+<tr>
+<td><strong>Avro</strong></td>
+<td>Row-based binary with schema—common with <strong>Kafka</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>5. Partitioning and Layout</h2>
+<ul>
+<li><strong>Partition</strong> large tables by <strong>date</strong>, <strong>region</strong>, or other high-cardinality filters to <strong>prune</strong> scans.  </li>
+<li><strong>Avoid</strong> too many small files (small-file problem)—use compaction jobs.  </li>
+<li><strong>Bucketing</strong> (Hive/Spark) distributes by hash for joins—use when appropriate.  </li>
+</ul>
+<hr />
+<h2>6. Tiers and Lifecycle</h2>
+<ul>
+<li><strong>Hot</strong> – Frequent access, SSD or premium tier.  </li>
+<li><strong>Warm</strong> – Standard object storage.  </li>
+<li><strong>Cold / Archive</strong> – Glacier, Archive tier for compliance and cost.  </li>
+</ul>
+<p><strong>Lifecycle policies</strong> auto-move or delete objects after N days (subject to policy).</p>
+<hr />
+<h2>7. Summary</h2>
+<ul>
+<li>Match <strong>storage</strong> to <strong>query patterns</strong> (SQL warehouse vs flexible lake).  </li>
+<li>Use <strong>columnar formats</strong> (e.g. Parquet) for large analytical datasets.  </li>
+<li><strong>Partition</strong>, <strong>compress</strong>, and apply <strong>lifecycle</strong> rules for cost and performance.</li>
+</ul>
+<hr />
+<h2>Next module</h2>
+<p>→ <a href="../04_data_processing/README.md">Data Processing</a></p>
+<hr />
+<h1>Data Engineering – Data Processing</h1>
+<blockquote>
+<p><strong>Goal:</strong> Understand how raw data is transformed into curated datasets—ETL/ELT, batch and stream processing, and idempotent design.</p>
+</blockquote>
+<hr />
+<h2>Data Engineering - Data Processing</h2>
+<h3>Overview</h3>
+<p>Raw data is not useful until it is processed into usable information. Data processing involves collecting, sorting, analyzing, and then presenting raw data in a readable format. This process is typically carried out by data scientists and data engineers.</p>
+<p>Data processing is a crucial process for organizations to develop better business strategies and gain more competitive advantage. By converting data into formats like charts, graphs, and documents, employees can easily access the information.</p>
+<h3>Stages of Data Processing</h3>
+<p>Data processing involves various stages to transform raw data into meaningful information:</p>
+<ol>
+<li>Collection: Gather raw data from various sources such as databases and sensors.</li>
+<li>Preparation: Organize, clean, and format raw data. Irrelevant information is filtered out, errors are corrected, and data is structured for efficient analysis in later stages.</li>
+<li>Input: Enter the prepared data into a computer system. This can be done automatically or manually, depending on the data type and the system used.</li>
+<li>Data output: Present results in a comprehensible format, including reports, graphs, charts, and other visual representations that support decision making.</li>
+</ol>
+<h3>Types of Data Processing</h3>
+<p>Here are five types of data processing:</p>
+<ul>
+<li>Automatic data processing (ADP) uses computers and software to automate tasks such as batch processing and real-time processing, managing large amounts of data efficiently with minimal human involvement.</li>
+<li>Real-time data processing handles data as soon as it is generated. It is essential for time-sensitive applications and is commonly used in financial transactions and monitoring systems.</li>
+<li>Electronic data processing uses computers to process and analyze data, improving speed and accuracy over manual and mechanical methods.</li>
+<li>Manual data processing involves humans processing data without machines or electronic devices. This includes tasks like manual calculations, recording, and sorting.</li>
+<li>Mechanical data processing uses devices like punch cards and mechanical calculators and is slower than electronic methods.</li>
+</ul>
+<h3>The Future of Data Processing</h3>
+<p>The evolution of data processing is moving toward a future where analytics is central. Traditionally, data processing involved organizing and manipulating data for various uses. Now, the focus is shifting to extracting meaningful insights, patterns, and knowledge from data. Organizations are recognizing the value in not just managing data but using it strategically. The future of data processing integrates advanced analytics, machine learning, and artificial intelligence to derive insights and support informed decision making.</p>
+<h2>1. What Is Data Processing?</h2>
+<p><strong>Data processing</strong> is the application of <strong>transformations</strong> to data: cleaning, joining, aggregating, enriching, and validating so downstream users (BI, ML, apps) get <strong>trusted, usable</strong> datasets.</p>
+<hr />
+<h2>2. ETL vs ELT</h2>
+<table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>Order</th>
+<th>When common</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ETL</strong></td>
+<td><strong>Extract</strong> → <strong>Transform</strong> (outside warehouse) → <strong>Load</strong></td>
+<td>Legacy, heavy transforms before warehouse</td>
+</tr>
+<tr>
+<td><strong>ELT</strong></td>
+<td><strong>Extract</strong> → <strong>Load</strong> raw → <strong>Transform</strong> <strong>inside</strong> warehouse (SQL)</td>
+<td>Cloud warehouses with SQL scale; push compute to data</td>
+</tr>
+</tbody>
+</table>
+<p>Modern stacks often <strong>land raw</strong> then <strong>transform in SQL</strong> (ELT) or <strong>Spark</strong> on the lake.</p>
+<hr />
+<h2>3. Batch Processing</h2>
+<ul>
+<li><strong>Scheduled jobs</strong> (hourly, daily) read inputs → produce outputs.  </li>
+<li>Tools: <strong>Apache Spark</strong> (batch), <strong>dbt</strong> (SQL transforms), <strong>Hive</strong>, <strong>Pandas</strong> (small data).  </li>
+<li><strong>Idempotent</strong> jobs: same inputs + logic → same outputs; safe to rerun.  </li>
+</ul>
+<hr />
+<h2>4. Stream Processing</h2>
+<ul>
+<li><strong>Continuous</strong> processing of event streams.  </li>
+<li>Tools: <strong>Apache Flink</strong>, <strong>Kafka Streams</strong>, <strong>Spark Structured Streaming</strong>.  </li>
+<li>Concepts: <strong>windows</strong> (tumbling, sliding), <strong>watermarks</strong>, <strong>state</strong>.  </li>
+</ul>
+<hr />
+<h2>5. Transformation Types</h2>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cleansing</strong></td>
+<td>Trim, type casting, null handling</td>
+</tr>
+<tr>
+<td><strong>Deduplication</strong></td>
+<td>By key, by window</td>
+</tr>
+<tr>
+<td><strong>Joins</strong></td>
+<td>Enrich events with dimensions</td>
+</tr>
+<tr>
+<td><strong>Aggregations</strong></td>
+<td>Sums, counts, sessionization</td>
+</tr>
+<tr>
+<td><strong>Slowly changing dimensions</strong></td>
+<td>Type 1/2 in dimensional modeling</td>
+</tr>
+<tr>
+<td><strong>Feature engineering</strong></td>
+<td>For ML (often in batch or stream)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>6. Data Quality in Processing</h2>
+<p>Embed validation in pipelines:</p>
+<ul>
+<li><strong>Constraints</strong> (not null, unique, range)  </li>
+<li><strong>Anomaly detection</strong> (volume spikes, null rate)  </li>
+<li><strong>Reconciliation</strong> (source totals vs target totals)  </li>
+</ul>
+<hr />
+<h2>7. Summary</h2>
+<ul>
+<li><strong>Processing</strong> turns <strong>raw</strong> into <strong>business-ready</strong> data.  </li>
+<li>Choose <strong>batch</strong>, <strong>stream</strong>, or <strong>both</strong> based on latency needs.  </li>
+<li>Prefer <strong>idempotent</strong>, <strong>tested</strong> transforms with <strong>quality checks</strong> built in.</li>
+</ul>
+<hr />
+<h2>Next module</h2>
+<p>→ <a href="../05_data_integration/README.md">Data Integration</a></p>
+<hr />
+<h1>Data Engineering – Data Integration</h1>
+<blockquote>
+<p><strong>Goal:</strong> Understand how data from multiple systems is combined into a coherent view—schemas, keys, APIs, and master data concepts.</p>
+</blockquote>
+<hr />
+<h2>Data Engineering - Data Integration</h2>
+<h3>Overview</h3>
+<p>Data integration is the process of combining data from multiple sources to provide a unified view. It ensures that data is accurate, consistent, and accessible across the organization. This process is important for businesses to make informed decisions based on comprehensive data analysis.</p>
+<h3>Types of Data Integration</h3>
+<p>There are several methods of data integration, each suited to different use cases.</p>
+<ul>
+<li>Manual data integration: Manually collecting and combining data from various sources. This is simple but time-consuming and prone to errors. Example: Exporting data from different databases into Excel and manually combining them.</li>
+<li>Middleware data integration: Middleware acts as a bridge between systems so they can communicate and share data without manual intervention. Example: Using an ETL tool to automate extraction, transformation, and loading.</li>
+<li>Data warehousing: Data from various sources is extracted, transformed, and loaded into a central repository for systematic querying and analysis. Example: Combining sales, marketing, and customer data into a data warehouse.</li>
+<li>Application-based integration: Applications integrate and synchronize data between systems in real time. Example: CRM software integrating with email marketing tools to sync customer data.</li>
+</ul>
+<h3>Key Components of Data Integration</h3>
+<p>A well-structured data integration has several key components.</p>
+<ul>
+<li>Data sources: Databases, files, APIs, and IoT devices. Example: Sales data from an e-commerce database, customer feedback from a CRM system, and marketing data from social media APIs.</li>
+<li>Data transformation: Cleaning, normalizing, and enriching data to fit a common format. Example: Converting date formats, removing duplicates, and filling missing values.</li>
+<li>Data loading: Loading transformed data into the target system, such as a data warehouse or database. Example: Loading cleaned sales data into a centralized warehouse.</li>
+<li>Data quality: Validating and cleansing data to eliminate errors and inconsistencies. Example: Checking for missing values and validating data against business rules.</li>
+</ul>
+<h3>Data Integration Techniques</h3>
+<p>Various techniques are used to integrate data effectively.</p>
+<ul>
+<li>ETL (Extract, Transform, Load): Extract data from sources, transform it, and load it into the target system. Example: Standardizing customer addresses before loading into a warehouse.</li>
+<li>ELT (Extract, Load, Transform): Load raw data into the target system and transform it there. Example: Loading raw log data into a data lake and using SQL to transform and analyze it.</li>
+<li>Data virtualization: Provide a unified view without moving data by creating a virtual data layer. Example: Querying multiple databases as if they were a single database.</li>
+</ul>
+<h3>Tools and Technologies for Data Integration</h3>
+<p>Tools can simplify the data integration process.</p>
+<ul>
+<li>ETL tools: Automate extract, transform, and load processes. Example: Talend, Apache NiFi, and Informatica.</li>
+<li>Data warehousing solutions: Provide a central repository for integrated data and analysis. Example: Amazon Redshift, Google BigQuery, and Snowflake.</li>
+<li>Data virtualization tools: Create a virtual data layer for real-time access to integrated data. Example: Denodo, IBM Data Virtualization, and Red Hat JBoss Data Virtualization.</li>
+</ul>
+<h3>Best Practices for Data Integration</h3>
+<p>To ensure successful data integration, follow these practices.</p>
+<ul>
+<li>Define clear objectives: Improve data accuracy, enhance decision making, or streamline operations. Example: Integrate sales and customer data for better insights.</li>
+<li>Choose the right tools: Consider data volume, complexity, and real-time requirements. Example: Use an ETL tool for batch processing and a data virtualization tool for real-time access.</li>
+<li>Ensure data quality: Implement checks for accuracy and consistency. Example: Validate duplicates and missing values.</li>
+<li>Maintain data security: Ensure processes comply with data security and privacy regulations. Example: Encrypt data during transfer and comply with GDPR.</li>
+<li>Monitor and optimize: Regularly monitor processes and optimize for performance. Example: Use monitoring tools to identify bottlenecks.</li>
+</ul>
+<h3>Challenges in Data Integration</h3>
+<p>Data integration can present several challenges.</p>
+<ul>
+<li>Data silos: Data stored in isolated systems can be difficult to integrate, leading to incomplete or inconsistent data views. Example: Departments using separate databases without a unified strategy.</li>
+<li>Data quality issues: Poor data quality can lead to inaccurate analysis and decision making. Example: Inconsistent formats and duplicate records.</li>
+<li>Complex data transformation: Converting data from various formats and structures to a common format can be time-consuming and require specialized skills.</li>
+<li>Scalability: Integrating large volumes of data from multiple sources requires scalable solutions. Example: High-frequency transactional data from e-commerce and financial systems.</li>
+</ul>
+<h2>1. What Is Data Integration?</h2>
+<p><strong>Data integration</strong> is the process of <strong>combining data</strong> from disparate sources so users and systems see a <strong>consistent</strong>, <strong>unified</strong> picture—across applications, regions, and business units.</p>
+<hr />
+<h2>2. Why It Is Hard</h2>
+<ul>
+<li><strong>Different schemas</strong> (column names, types, granularity)  </li>
+<li><strong>No single natural key</strong> across systems  </li>
+<li><strong>Temporal mismatch</strong> (snapshots at different times)  </li>
+<li><strong>Semantic drift</strong> (same word, different meaning)  </li>
+</ul>
+<hr />
+<h2>3. Integration Patterns</h2>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Consolidation</strong></td>
+<td>Copy all sources into one platform (lake/warehouse) then join in SQL/Spark</td>
+</tr>
+<tr>
+<td><strong>Federation</strong></td>
+<td>Query across systems without moving all data (virtual)</td>
+</tr>
+<tr>
+<td><strong>API / event integration</strong></td>
+<td>Services exchange data via REST/events in real time</td>
+</tr>
+<tr>
+<td><strong>Master Data Management (MDM)</strong></td>
+<td>Golden record for customers, products, locations</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>4. Keys and Identity</h2>
+<ul>
+<li><strong>Surrogate keys</strong> – System-generated IDs in the warehouse (often integers).  </li>
+<li><strong>Natural keys</strong> – Business identifiers (email, SKU)—can change.  </li>
+<li><strong>Crosswalk / mapping tables</strong> – Link source ID ↔ canonical ID.  </li>
+</ul>
+<hr />
+<h2>5. Schema Alignment</h2>
+<ul>
+<li><strong>Canonical model</strong> – Target schema for integrated data.  </li>
+<li><strong>Mapping / ETL rules</strong> – Source A.column → Target X.column.  </li>
+<li><strong>Versioning</strong> – When sources change schema, document and migrate.  </li>
+</ul>
+<hr />
+<h2>6. APIs and Real-Time Integration</h2>
+<ul>
+<li><strong>REST/GraphQL</strong> – Pull or push from SaaS.  </li>
+<li><strong>Events</strong> – Same event consumed by multiple services (loose coupling).  </li>
+<li><strong>Idempotency keys</strong> – Avoid duplicate side effects when retrying.  </li>
+</ul>
+<hr />
+<h2>7. Summary</h2>
+<ul>
+<li><strong>Integration</strong> = <strong>unify</strong> heterogeneous data for analytics and operations.  </li>
+<li>Invest in <strong>keys</strong>, <strong>canonical schemas</strong>, and <strong>documentation</strong> of mappings.  </li>
+<li><strong>MDM</strong> and <strong>event-driven</strong> patterns scale with organizational complexity.</li>
+</ul>
+<hr />
+<h2>Next module</h2>
+<p>→ <a href="../06_data_quality_governance/README.md">Data Quality &amp; Governance</a></p>
+<hr />
+<h1>Data Engineering – Data Quality &amp; Governance</h1>
+<blockquote>
+<p><strong>Goal:</strong> Understand how organizations keep data <strong>fit for use</strong> and <strong>managed</strong> under policy—quality dimensions, catalogs, lineage, and stewardship.</p>
+</blockquote>
+<hr />
+<h2>Data Engineering - Data Quality and Governance</h2>
+<h3>Overview</h3>
+<p>Data quality refers to the condition of data based on factors like accuracy, completeness, reliability, and relevance. Data governance involves managing data availability, usability, integrity, and security within an organization.</p>
+<h3>Importance of Data Quality</h3>
+<p>High-quality data is essential for accurate analysis and decision making. Poor data quality can lead to incorrect conclusions and costly mistakes. Ensuring data accuracy, consistency, and completeness helps organizations make better decisions and achieve their goals.</p>
+<ul>
+<li>Business decision making: Accurate data supports better decisions, leading to improved performance and competitiveness. When data is accurate and complete, businesses can trust the insights obtained from it.</li>
+<li>Customer satisfaction: High-quality data ensures customer interactions are based on accurate information, improving satisfaction and loyalty.</li>
+<li>Regulatory compliance: Maintaining high data quality helps organizations comply with regulations and avoid legal penalties.</li>
+</ul>
+<h3>Dimensions of Data Quality</h3>
+<p>Data quality is evaluated based on several dimensions.</p>
+<ul>
+<li>Accuracy: Data correctly represents the real-world entity it describes.</li>
+<li>Completeness: All required data is present.</li>
+<li>Consistency: Data does not contradict itself within or across systems.</li>
+<li>Timeliness: Data is up to date and available when needed.</li>
+<li>Validity: Data is in the correct format and within acceptable ranges.</li>
+<li>Uniqueness: Each record is distinct and not duplicated.</li>
+</ul>
+<h3>Data Quality Management</h3>
+<p>Managing data quality involves practices and tools to maintain high standards.</p>
+<ul>
+<li>Data profiling: Examine data content and structure to identify issues. Example: Checking for missing values and inconsistencies.</li>
+<li>Data cleaning: Correct errors and remove inconsistencies. Example: Removing duplicates and correcting misspellings.</li>
+<li>Data validation: Ensure data meets predefined rules and standards. Example: Validating email formats.</li>
+<li>Data monitoring: Continuously check data quality and identify issues as they arise. Example: Automated scripts that monitor anomalies.</li>
+</ul>
+<h3>Introduction to Data Governance</h3>
+<p>Data governance is the framework of policies and procedures that ensure data is managed effectively throughout its lifecycle. Implementing data governance ensures data is used responsibly and meets compliance requirements.</p>
+<h3>Components of Data Governance</h3>
+<p>Effective data governance involves several key components.</p>
+<ul>
+<li>Data governance framework: Policies, procedures, and standards for managing data. Example: Defining roles and responsibilities and establishing data quality standards.</li>
+<li>Data stewardship: Stewards manage and oversee data assets. Example: A steward ensures customer data is accurate, complete, and secure.</li>
+<li>Data policies: Rules and guidelines for data usage, management, and protection.</li>
+<li>Data standards: Consistent definitions and formats for data. Example: Standardizing date formats across the organization.</li>
+<li>Data privacy: Protect personal and sensitive information. Example: Encryption and access controls.</li>
+<li>Data security: Protect data from unauthorized access and breaches. Example: Firewalls, encryption, and access controls.</li>
+</ul>
+<h3>Data Governance Practices</h3>
+<p>Implementing effective data governance involves best practices.</p>
+<ul>
+<li>Establish a data governance team: Create a team with representatives from IT, compliance, and business units.</li>
+<li>Define clear roles and responsibilities: Assign a data steward to each major data domain.</li>
+<li>Implement data governance tools: Use tools such as data catalogs to document and manage data assets.</li>
+<li>Ensure compliance: Adhere to relevant regulations and standards, such as GDPR.</li>
+<li>Continuous improvement: Review and improve governance practices through audits and feedback.</li>
+</ul>
+<h3>Challenges in Data Quality and Governance</h3>
+<p>Organizations may face several challenges.</p>
+<ul>
+<li>Data silos: Data stored in isolated systems can be difficult to manage and integrate.</li>
+<li>Lack of resources: Limited budget and staff for data management initiatives.</li>
+<li>Resistance to change: Staff reluctance to adopt new policies and tools.</li>
+<li>Complex data environments: Integrating data from on-premises systems, cloud services, and external partners.</li>
+<li>Ensuring data privacy and security: Protecting data in an era of increasing cyber threats.</li>
+</ul>
+<h2>1. Data Quality (DQ)</h2>
+<p><strong>Data quality</strong> means data is <strong>fit for its intended purpose</strong>—accurate, complete, consistent, and timely enough for decisions.</p>
+<h3>1.1 Common dimensions</h3>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Accuracy</strong></td>
+<td>Does it reflect reality?</td>
+</tr>
+<tr>
+<td><strong>Completeness</strong></td>
+<td>Are required fields present?</td>
+</tr>
+<tr>
+<td><strong>Consistency</strong></td>
+<td>Same meaning across systems?</td>
+</tr>
+<tr>
+<td><strong>Timeliness</strong></td>
+<td>Fresh enough for the use case?</td>
+</tr>
+<tr>
+<td><strong>Uniqueness</strong></td>
+<td>Duplicate records controlled?</td>
+</tr>
+<tr>
+<td><strong>Validity</strong></td>
+<td>Conforms to format and business rules?</td>
+</tr>
+</tbody>
+</table>
+<h3>1.2 Implementing DQ in pipelines</h3>
+<ul>
+<li><strong>Declarative checks</strong> (Great Expectations, dbt tests, SQL assertions)  </li>
+<li><strong>Monitoring</strong> – dashboards on null rates, row counts, distributions  </li>
+<li><strong>Quarantine</strong> – bad records to a side table or DLQ for inspection  </li>
+</ul>
+<hr />
+<h2>2. Data Governance</h2>
+<p><strong>Data governance</strong> is the <strong>set of policies, roles, and processes</strong> that ensure data is <strong>managed as an asset</strong>: known, trusted, secure, and compliant.</p>
+<h3>2.1 Pillars</h3>
+<table>
+<thead>
+<tr>
+<th>Pillar</th>
+<th>Includes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Metadata</strong></td>
+<td>Definitions, owners, business glossary</td>
+</tr>
+<tr>
+<td><strong>Catalog</strong></td>
+<td>Searchable inventory of datasets (e.g. DataHub, Collibra, Atlas)</td>
+</tr>
+<tr>
+<td><strong>Lineage</strong></td>
+<td>Where data came from and where it flows</td>
+</tr>
+<tr>
+<td><strong>Access control</strong></td>
+<td>Who can read/write what (RBAC, ABAC)</td>
+</tr>
+<tr>
+<td><strong>Stewardship</strong></td>
+<td>Data owners and stewards per domain</td>
+</tr>
+<tr>
+<td><strong>Compliance</strong></td>
+<td>GDPR, HIPAA, SOC2—retention, consent, audit</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>3. Lineage</h2>
+<ul>
+<li><strong>Upstream</strong> – sources and transforms feeding a table.  </li>
+<li><strong>Downstream</strong> – dashboards, models, reports relying on a table.  </li>
+<li><strong>Impact analysis</strong> – “If this column changes, what breaks?”  </li>
+</ul>
+<p>Tools: open-source (OpenLineage, Marquez) + commercial platforms.</p>
+<hr />
+<h2>4. Business Glossary</h2>
+<ul>
+<li><strong>Terms</strong> defined in business language (e.g. “active customer”).  </li>
+<li><strong>Technical mapping</strong> to columns and tables.  </li>
+<li>Reduces <strong>misinterpretation</strong> across teams.</li>
+</ul>
+<hr />
+<h2>5. Summary</h2>
+<ul>
+<li><strong>Quality</strong> = measurable dimensions + <strong>automated checks</strong> + <strong>monitoring</strong>.  </li>
+<li><strong>Governance</strong> = <strong>policy + people + tools</strong> (catalog, lineage, stewardship).  </li>
+<li>Together they support <strong>trust</strong> and <strong>compliance</strong> at scale.</li>
+</ul>
+<hr />
+<h2>Next module</h2>
+<p>→ <a href="../07_data_security_privacy/README.md">Data Security &amp; Privacy</a></p>
+<hr />
+<h1>Data Engineering – Data Security &amp; Privacy</h1>
+<blockquote>
+<p><strong>Goal:</strong> Understand how to protect data in motion and at rest, control access, and respect privacy regulations—without blocking legitimate analytics.</p>
+</blockquote>
+<hr />
+<h2>Data Engineering - Data Security and Privacy</h2>
+<h3>Understanding Data Security</h3>
+<p>Data security refers to the practices and technologies used to protect data from unauthorized access, corruption, or theft. It ensures that only authorized individuals can access sensitive information.</p>
+<p>Think of data security as a locked safe. You can store valuable items inside, but only someone with the right key can access it. Similarly, data security uses passwords, encryption, and access controls to keep data safe.</p>
+<h3>Types of Data Security</h3>
+<p>There are several methods organizations use to protect their data.</p>
+<ul>
+<li>Encryption: Converts data into a coded format that can only be read by someone with the key. Example: Sending a secret message using a code only you and your friend understand.</li>
+<li>Access control: Ensures only authorized users can access specific data, often based on roles. Example: Teachers can access students grades, while students can only view their own grades.</li>
+<li>Backup and recovery: Creates copies of data and restores them in case of loss or corruption. Example: Restoring a document after a computer crash.</li>
+</ul>
+<h3>Data Privacy</h3>
+<p>Data privacy focuses on how personal data is collected, stored, and used. It ensures that individuals rights over their data are respected and handled responsibly.</p>
+<p>Data privacy is like a diary. You might write your thoughts in it, but you would not want anyone else to read it without your permission. Similarly, individuals should have control over who can access their personal data.</p>
+<h3>Importance of Data Privacy</h3>
+<p>Data privacy is crucial for several reasons.</p>
+<ul>
+<li>Building trust: Responsible handling of personal data builds trust with customers. Example: A bank that guarantees financial information is secure.</li>
+<li>Legal compliance: Laws such as GDPR require businesses to protect personal data and inform individuals about how it is used.</li>
+<li>Data breaches: Unauthorized access to sensitive data can lead to identity theft, financial loss, and damage to reputation.</li>
+</ul>
+<h3>Preventing Data Breaches</h3>
+<p>Organizations can take several measures to prevent data breaches.</p>
+<ul>
+<li>Regular security audits: Identify vulnerabilities and strengthen defenses. Example: Routine security check-ups.</li>
+<li>Employee training: Teach staff best practices and how to recognize threats. Example: Training employees is like teaching kids about road safety.</li>
+<li>Strong password policies: Use strong, unique passwords and multi-factor authentication for extra security. Example: A strong lock plus a second lock.</li>
+<li>Data anonymization: Remove personally identifiable information to prevent easy identification. Example: Removing names and contact details from survey responses.</li>
+</ul>
+<h3>Data Governance</h3>
+<p>Data governance refers to the overall management of data availability, usability, integrity, and security within an organization. It involves policies and standards that ensure data is handled appropriately.</p>
+<p>Think of data governance as a set of rules for playing a game. These rules ensure that everyone plays fairly and respects each other's turns. In data management, governance ensures that everyone follows the rules for using data safely and responsibly.</p>
+<h2>1. Security vs Privacy</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Security</strong></td>
+<td>Confidentiality, integrity, availability—<strong>who can access</strong> and <strong>whether data is tampered with</strong>.</td>
+</tr>
+<tr>
+<td><strong>Privacy</strong></td>
+<td><strong>Individuals’ rights</strong> about their personal data—collection, use, retention, deletion.</td>
+</tr>
+</tbody>
+</table>
+<p>Data engineers implement <strong>technical controls</strong> for both.</p>
+<hr />
+<h2>2. Core Security Controls</h2>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Authentication</strong></td>
+<td>SSO, IAM users, service accounts</td>
+</tr>
+<tr>
+<td><strong>Authorization</strong></td>
+<td>RBAC, row/column-level security in warehouses</td>
+</tr>
+<tr>
+<td><strong>Encryption at rest</strong></td>
+<td>KMS-managed keys for S3, databases</td>
+</tr>
+<tr>
+<td><strong>Encryption in transit</strong></td>
+<td>TLS for APIs, JDBC, Kafka</td>
+</tr>
+<tr>
+<td><strong>Network</strong></td>
+<td>VPCs, private endpoints, firewalls</td>
+</tr>
+<tr>
+<td><strong>Secrets</strong></td>
+<td>Vault, cloud secret managers—never hardcode keys</td>
+</tr>
+<tr>
+<td><strong>Audit logs</strong></td>
+<td>Who accessed what, when</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>3. Personally Identifiable Information (PII)</h2>
+<ul>
+<li><strong>PII</strong> – Data that identifies a person (name, email, ID, IP in some contexts).  </li>
+<li><strong>Sensitive PII</strong> – Health, financial, biometric—often stricter rules.  </li>
+</ul>
+<p><strong>Techniques:</strong></p>
+<ul>
+<li><strong>Minimize</strong> collection  </li>
+<li><strong>Tokenization</strong> – Replace with reversible tokens where needed  </li>
+<li><strong>Masking</strong> – Show partial data (e.g. <code>****1234</code>)  </li>
+<li><strong>Pseudonymization</strong> – Replace identifier with a stable fake ID  </li>
+<li><strong>Aggregation</strong> – Release only statistics at safe granularity  </li>
+</ul>
+<hr />
+<h2>4. Regulations (Awareness)</h2>
+<table>
+<thead>
+<tr>
+<th>Regulation</th>
+<th>Region / scope</th>
+<th>Themes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>GDPR</strong></td>
+<td>EU</td>
+<td>Consent, right to erasure, portability, DPA</td>
+</tr>
+<tr>
+<td><strong>CCPA / CPRA</strong></td>
+<td>California</td>
+<td>Disclosure, opt-out, deletion</td>
+</tr>
+<tr>
+<td><strong>HIPAA</strong></td>
+<td>US healthcare</td>
+<td>PHI safeguards</td>
+</tr>
+<tr>
+<td><strong>Industry</strong></td>
+<td>PCI-DSS for payments</td>
+<td>Cardholder data</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Note:</strong> Engineers are not lawyers—always involve <strong>legal/compliance</strong> for interpretation.</p>
+<hr />
+<h2>5. Security in Pipelines</h2>
+<ul>
+<li><strong>Least privilege</strong> – Jobs use dedicated service accounts with minimal permissions.  </li>
+<li><strong>Separate</strong> environments (dev/stage/prod); no production secrets in dev.  </li>
+<li><strong>Scan</strong> dependencies and images for vulnerabilities.  </li>
+<li><strong>Classify</strong> datasets (public, internal, confidential, restricted).  </li>
+</ul>
+<hr />
+<h2>6. Summary</h2>
+<ul>
+<li>Apply <strong>defense in depth</strong>: identity, network, encryption, secrets, audit.  </li>
+<li>Treat <strong>PII</strong> with <strong>purpose limitation</strong> and <strong>technical controls</strong>.  </li>
+<li>Align with <strong>organizational policy</strong> and <strong>regulatory</strong> requirements.</li>
+</ul>
+<hr />
+<h2>Next module</h2>
+<p>→ <a href="../08_tools_technologies/README.md">Tools &amp; Technologies</a></p>
+<hr />
+<h1>Data Engineering – Tools &amp; Technologies</h1>
+<blockquote>
+<p><strong>Goal:</strong> Map the <strong>ecosystem</strong> of languages, platforms, and products data engineers use—and how they fit together in a modern stack.</p>
+</blockquote>
+<hr />
+<h2>1. Programming &amp; Query</h2>
+<table>
+<thead>
+<tr>
+<th>Tool / skill</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SQL</strong></td>
+<td>Essential—warehouses, Spark SQL, transformations</td>
+</tr>
+<tr>
+<td><strong>Python</strong></td>
+<td>Pipelines, APIs, Spark/PySpark, orchestration SDKs</td>
+</tr>
+<tr>
+<td><strong>Scala / Java</strong></td>
+<td>Spark JVM, Kafka, performance-sensitive systems</td>
+</tr>
+<tr>
+<td><strong>Bash</strong></td>
+<td>Scripting, automation, containers</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>2. Orchestration &amp; Workflow</h2>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Apache Airflow</strong></td>
+<td>DAG-based scheduling; Python-native; widely used</td>
+</tr>
+<tr>
+<td><strong>Dagster, Prefect</strong></td>
+<td>Modern alternatives; strong typing and testing</td>
+</tr>
+<tr>
+<td><strong>Cloud-native</strong></td>
+<td>AWS Step Functions, GCP Composer, Azure Data Factory</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>3. Big Data Processing</h2>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Apache Spark</strong></td>
+<td>Batch, streaming, SQL, large-scale transforms</td>
+</tr>
+<tr>
+<td><strong>Apache Flink</strong></td>
+<td>Stream processing, low latency</td>
+</tr>
+<tr>
+<td><strong>dbt</strong></td>
+<td>SQL transforms in warehouse; tests, documentation</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>4. Streaming &amp; Messaging</h2>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Apache Kafka</strong></td>
+<td>Durable log, pub/sub, streaming backbone</td>
+</tr>
+<tr>
+<td><strong>Kafka Connect</strong></td>
+<td>Connectors to DBs, S3, etc.</td>
+</tr>
+<tr>
+<td><strong>Pulsar, AWS Kinesis</strong></td>
+<td>Alternatives in cloud</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>5. Storage &amp; Catalogs</h2>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cloud object storage</strong></td>
+<td>S3, GCS, ADLS—lake foundation</td>
+</tr>
+<tr>
+<td><strong>Snowflake / BigQuery / Redshift</strong></td>
+<td>Managed warehouses</td>
+</tr>
+<tr>
+<td><strong>Delta Lake / Iceberg / Hudi</strong></td>
+<td>Lakehouse table formats</td>
+</tr>
+<tr>
+<td><strong>Apache Hive / Metastore</strong></td>
+<td>Legacy metadata; still common</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>6. Data Quality &amp; Observability</h2>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Great Expectations / dbt tests</strong></td>
+<td>Declarative checks</td>
+</tr>
+<tr>
+<td><strong>Monte Carlo, Datafold</strong></td>
+<td>Commercial data observability</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>7. Infrastructure &amp; DevOps</h2>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Docker / Kubernetes</strong></td>
+<td>Packaging and running workloads</td>
+</tr>
+<tr>
+<td><strong>Terraform</strong></td>
+<td>Infrastructure as code</td>
+</tr>
+<tr>
+<td><strong>CI/CD</strong></td>
+<td>GitHub Actions, GitLab—test pipelines before deploy</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>8. How a Stack Fits Together (Example)</h2>
+<pre><code>[Sources] → [Ingest: Kafka / Airbyte / CDC] → [Lake: S3 + Parquet]
+    → [Spark / dbt transforms] → [Warehouse: Snowflake]
+    → [BI: Tableau / Looker] + [ML features]
+</code></pre>
+<p><strong>Airflow</strong> orchestrates batch jobs; <strong>Kafka</strong> streams events; <strong>Spark</strong> processes large volumes; <strong>dbt</strong> models SQL in the warehouse.</p>
+<hr />
+<h2>9. Summary</h2>
+<ul>
+<li>No single tool wins—<strong>choose</strong> for <strong>latency, scale, team skills, and cost</strong>.  </li>
+<li><strong>SQL + Python + Spark + cloud</strong> is a common backbone.  </li>
+<li><strong>Orchestration</strong> and <strong>observability</strong> are as important as raw processing power.</li>
+</ul>
+<hr />
+<h2>End of core tutorial series</h2>
+<p>→ Return to <a href="../HOME.md">HOME</a> or <a href="../TUTORIAL_INDEX.md">Tutorial index</a></p>
+<hr />
+</body>
+</html>

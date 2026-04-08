@@ -1,0 +1,3 @@
+SaleID|SaleDate|CustomerName|ProductName|Quantity|UnitPrice|Region|Notes
+2103|2025-03-03|River Town|Cable Pack|12|1.25|East|
+2104|2025-03-04|Summit Co|Service Plan|1|199.00|South|

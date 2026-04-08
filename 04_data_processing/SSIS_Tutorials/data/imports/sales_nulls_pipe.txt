@@ -1,0 +1,4 @@
+SaleID|SaleDate|CustomerName|ProductName|Quantity|UnitPrice|Region|Notes
+2006|2025-02-11|Midline Stores|Widget-C|5|||
+2007|2025-02-12||Gadget-X|2|49.99|South| 
+2008|2025-02-13|Lakeview||7|||Backorder

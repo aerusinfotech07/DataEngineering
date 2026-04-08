@@ -1,0 +1,7 @@
+IF DB_ID('DE_SsisLab') IS NULL
+BEGIN
+    CREATE DATABASE DE_SsisLab;
+END
+GO
+USE DE_SsisLab;
+GO

@@ -1,0 +1,3 @@
+SaleID|SaleDate|CustomerName|ProductName|Quantity|UnitPrice|Region|Notes
+2105|2025-03-05|Canyon Supply|Router Pro|4|149.00|Central|
+2106|2025-03-06|Harbor Depot|Packing Tape|20|2.50|West|

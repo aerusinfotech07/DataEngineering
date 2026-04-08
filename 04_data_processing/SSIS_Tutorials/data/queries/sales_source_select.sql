@@ -1,0 +1,1 @@
+SELECT SaleID, SaleDate, CustomerName, ProductName, Quantity, UnitPrice, Region, Notes FROM dbo.Sales_Source;

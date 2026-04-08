@@ -1,0 +1,8 @@
+0010012025-01-05Alpha Retail        Widget-A             4     19.99North     On-time                       
+0010022025-01-06Beta Foods          Widget-B             2      9.50South     Backorder                     
+0010032025-01-07Cedar Market        Gadget               5     15.75East      Priority                      
+0010042025-01-08Delta Services      Service Plan         1    199.00West      New customer                  
+0010052025-01-09Everest Outfitters  Camping Stove        3     89.95North     Seasonal                      
+0010062025-01-10Futura Systems      Router Pro           6    129.00Central   Promo                         
+0010072025-01-11Green Leaf          Organic Tea         12      6.25East      Standard                      
+0010082025-01-12Harbor Supplies     Packing Tape        20      2.50West      Fragile                       
